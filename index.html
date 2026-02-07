@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Krishna Proposal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Poppins:wght@400;600&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:'Marcellus', serif;
+    background:linear-gradient(145deg,#0d3628,#1b593d,#2e7a4f,#d1b257);
+    height:100vh;width:100vw;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+    color:white;position:relative;padding-top:55px;
+  }
+
+  /* Krishna golden signature */
+  .signature{
+    font-family:'Great Vibes', cursive;
+    font-size:72px;
+    color:#ffd770;
+    text-shadow:0 0 9px gold, 0 0 22px #ffdd88;
+    margin-bottom:20px;
+  }
+
+  h1{
+    font-size:30px;font-weight:600;margin-bottom:32px;
+    text-align:center;line-height:1.45;
+    padding:0 20px;
+    text-shadow:0 3px 8px rgba(0,0,0,0.35);
+  }
+
+  .vibe{
+    color:#ffe27a;
+    font-weight:700;
+    font-family:'Poppins';
+  }
+
+  .box{
+    width:85%;max-width:360px;height:260px;
+    border:3px solid rgba(255,230,170,0.95);
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,210,140,0.65),0 0 45px rgba(255,200,120,0.5);
+    position:relative;z-index:3;
+    animation:glowBox 2s infinite alternate;
+  }
+
+  @keyframes glowBox{
+    0%{box-shadow:0 0 25px rgba(255,210,140,0.4);}
+    100%{box-shadow:0 0 55px rgba(255,235,180,0.9);}
+  }
+
+  button{
+    padding:14px 28px;font-size:18px;border:none;border-radius:14px;
+    font-family:'Poppins';font-weight:600;cursor:pointer;position:absolute;
+    transition:.25s;
+  }
+
+  #yesBtn{
+    left:50%;top:55%;transform:translate(-50%,-50%);
+    background:linear-gradient(145deg,#1d6f42,#d3b05f);
+    color:white;z-index:10;
+    border:2px solid gold;
+    box-shadow:0 5px 20px rgba(255,230,150,0.8),0 0 25px gold;
+    animation:pulseYes 1.6s infinite;
+  }
+
+  @keyframes pulseYes{
+    0%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.13);}
+    100%{transform:translate(-50%,-50%) scale(1);}
+  }
+
+  .firework{
+    position:fixed;
+    font-size:32px;
+    animation:burst .9s linear forwards;
+    pointer-events:none;
+  }
+
+  @keyframes burst{
+    0%{transform:scale(.2);opacity:1;}
+    100%{transform:scale(2.3);opacity:0;}
+  }
+
+  #busyBtn{
+    background:#e4d49a;color:#4a3202;
+    border:2px solid #f5e7a8;
+    left:65%;top:65%;z-index:9;
+  }
+
+  @keyframes heartFloat{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-120vh);opacity:0;}
+  }
+
+  .glitter{
+    position:fixed;width:4px;height:4px;
+    background:radial-gradient(gold,rgba(255,255,255,0));
+    border-radius:50%;pointer-events:none;
+    animation:sparkle 1.5s linear infinite;
+  }
+
+  @keyframes sparkle{
+    0%{transform:scale(.4);opacity:1;}
+    100%{transform:scale(1.7);opacity:0;}
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class='signature'>Krishna</div>
+
+<h1>
+Kya Hum Isi Week Mil Sakte Hain Wapis? 💕<br>
+Tumhare sath <span class='vibe'>Vibe</span> Match ho rahi he ✨
+</h1>
+
+<div class='box'>
+  <button id='yesBtn'>Yesss Pakka 😍</button>
+  <button id='busyBtn'>Nahi Abhi Busy Hun 🙈</button>
+</div>
+
+<script>
+
+const yesBtn=document.getElementById("yesBtn");
+const busyBtn=document.getElementById("busyBtn");
+const SAFE=150;
+
+/* Hearts */
+function hearts(){
+  const h=document.createElement("div");
+  h.innerHTML="💚";
+  h.style.position="fixed";
+  h.style.left=Math.random()*100+"vw";
+  h.style.bottom="-20px";
+  h.style.fontSize=(Math.random()*20+20)+"px";
+  h.style.animation="heartFloat 5s linear forwards";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(hearts,700);
+
+/* Glitter */
+function glitter(){
+  const g=document.createElement("div");
+  g.classList.add("glitter");
+  g.style.left=Math.random()*100+"vw";
+  g.style.top=Math.random()*100+"vh";
+  document.body.appendChild(g);
+  setTimeout(()=>g.remove(),1500);
+}
+setInterval(glitter,150);
+
+/* RUN AWAY */
+function runAway(){
+
+  let W=window.innerWidth,H=window.innerHeight;
+  let yes=yesBtn.getBoundingClientRect();
+  let nx,ny;
+
+  do{
+    nx=Math.random()*(W-busyBtn.offsetWidth);
+    ny=Math.random()*(H-busyBtn.offsetHeight);
+  }while(
+    Math.abs(nx-yes.left)<SAFE &&
+    Math.abs(ny-yes.top)<SAFE
+  );
+
+  busyBtn.style.position="fixed";
+  busyBtn.style.left=nx+"px";
+  busyBtn.style.top=ny+"px";
+}
+
+busyBtn.addEventListener("mouseover",runAway);
+busyBtn.addEventListener("click",runAway);
+busyBtn.addEventListener("touchstart",runAway);
+
+/* YES click */
+function fireworks(){
+  const fw=document.createElement("div");
+  fw.classList.add("firework");
+  fw.innerHTML="✨";
+  const rect=yesBtn.getBoundingClientRect();
+  fw.style.left=(rect.left+30)+'px';
+  fw.style.top=(rect.top-10)+'px';
+  document.body.appendChild(fw);
+  setTimeout(()=>fw.remove(),900);
+}
+
+yesBtn.onclick=()=>{
+  fireworks();
+  setTimeout(()=>window.location.href="next.html",550);
+};
+
+</script>
+
+</body>
+</html>
